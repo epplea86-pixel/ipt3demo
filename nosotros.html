@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros | IPT Don Bosco</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <style>
+    /* Estilos específicos para la página Nosotros */
+    .timeline {
+      position: relative;
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 2rem 0;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+      border-radius: 2px;
+    }
+    
+    .timeline-item {
+      position: relative;
+      margin: 2rem 0;
+      display: flex;
+      align-items: center;
+    }
+    
+    .timeline-item:nth-child(odd) {
+      justify-content: flex-end;
+    }
+    
+    .timeline-item:nth-child(even) {
+      justify-content: flex-start;
+    }
+    
+    .timeline-content {
+      width: 45%;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    
+    .timeline-content::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      background: #2a5298;
+      border: 4px solid white;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content::before {
+      left: -60px;
+    }
+    
+    .timeline-item:nth-child(even) .timeline-content::before {
+      right: -60px;
+    }
+    
+    .timeline-year {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #1e3c72;
+      margin-bottom: 0.5rem;
+    }
+    
+    .valores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .valor-card {
+      background: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 100%);
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      transition: transform 0.3s;
+      border: 2px solid #2a5298;
+    }
+    
+    .valor-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .valor-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .valor-card h4 {
+      color: #1e3c72;
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+    
+    .director-card {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 3rem 2rem;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      margin: 2rem 0;
+      box-shadow: 0 6px 20px rgba(30, 60, 114, 0.3);
+    }
+    
+    .director-image {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+    
+    .director-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .director-info h3 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .director-info .cargo {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+    
+    .director-info p {
+      line-height: 1.8;
+    }
+    
+    @media (max-width: 768px) {
+      .timeline::before {
+        left: 20px;
+      }
+      
+      .timeline-item {
+        justify-content: flex-start !important;
+      }
+      
+      .timeline-content {
+        width: calc(100% - 60px);
+        margin-left: 60px;
+      }
+      
+      .timeline-item:nth-child(odd) .timeline-content::before,
+      .timeline-item:nth-child(even) .timeline-content::before {
+        left: -60px;
+        right: auto;
+      }
+      
+      .director-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .director-image {
+        width: 150px;
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader-overlay" id="loader">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="loader-logo">IPT Don Bosco</div>
+    <div class="loader-circles">
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar"></div>
+    </div>
+    <div class="loader-text">Cargando recursos...</div>
+  </div>
+
+  <!-- Header -->
+<header class="header">
+  <nav class="nav">
+    <img src="img/placeholder.png" alt="Logo IPT Don Bosco" class="logo-image-header">
+    <div class="logo"><a href="index.html">IPT Don Bosco</a></div>
+    <div class="burger" id="burger">☰</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Inicio</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="oferta.html">Oferta Académica</a></li>
+      <li><a href="profesores.html">Profesores</a></li>
+      <li><a href="noticias.html">Noticias</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <!-- Contenido Principal -->
+  <section class="section">
+    <h2 class="section-title">Sobre Nosotros</h2>
+
+    <!-- Historia del Instituto -->
+    <div class="content-card">
+      <h2>📖 Nuestra Historia</h2>
+      <p style="font-size: 1.1rem; line-height: 1.8;">
+        El Instituto Profesional y Técnico Don Bosco nace de la visión salesiana de formar jóvenes técnicos competentes y con valores. 
+        Desde nuestros inicios, hemos mantenido el compromiso de proporcionar educación de calidad que prepare a nuestros estudiantes 
+        para los desafíos del mundo laboral moderno, siempre bajo los principios de Don Bosco: razón, religión y amor.
+      </p>
+    </div>
+
+    <!-- Línea de Tiempo -->
+    <h3 style="text-align: center; color: #1e3c72; font-size: 2rem; margin: 3rem 0 2rem;">
+      Línea de Tiempo
+    </h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">1995</div>
+          <h4>Fundación del Instituto</h4>
+          <p>Inicia operaciones con las primeras carreras técnicas enfocadas en las necesidades de la comunidad.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">2000</div>
+          <h4>Expansión de Infraestructura</h4>
+          <p>Se construyen nuevos talleres y laboratorios especializados para cada área técnica.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">2010</div>
+          <h4>Acreditación Nacional</h4>
+          <p>El instituto recibe reconocimiento oficial como centro de formación técnica de excelencia.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">2020</div>
+          <h4>Modernización Digital</h4>
+          <p>Implementación de tecnologías educativas avanzadas y plataformas de aprendizaje virtual.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-year">2025</div>
+          <h4>Presente</h4>
+          <p>Continuamos formando profesionales técnicos de calidad, adaptándonos a las demandas del siglo XXI.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Misión y Visión -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 3rem 0;">
+      <div class="content-card">
+        <h2>🎯 Misión</h2>
+        <p style="font-size: 1.05rem; line-height: 1.8;">
+          Proporcionar una educación técnica integral de excelencia que promueva el desarrollo profesional, humano y social 
+          de nuestros estudiantes, formando técnicos competentes con valores salesianos que contribuyan al progreso de la sociedad.
+        </p>
+      </div>
+      
+      <div class="content-card">
+        <h2>🔭 Visión</h2>
+        <p style="font-size: 1.05rem; line-height: 1.8;">
+          Ser reconocidos como la institución líder en educación técnica de calidad en el país, caracterizada por la formación 
+          de profesionales íntegros, innovadores y comprometidos con el desarrollo sostenible y el bien común.
+        </p>
+      </div>
+    </div>
+
+    <!-- Valores Institucionales -->
+    <h3 style="text-align: center; color: #1e3c72; font-size: 2rem; margin: 3rem 0 2rem;">
+      💎 Nuestros Valores
+    </h3>
+    
+    <div class="valores-grid">
+      <div class="valor-card">
+        <div class="valor-icon">🤝</div>
+        <h4>Responsabilidad</h4>
+        <p>Compromiso con el cumplimiento de nuestros deberes y obligaciones académicas y sociales.</p>
+      </div>
+      
+      <div class="valor-card">
+        <div class="valor-icon">💡</div>
+        <h4>Excelencia</h4>
+        <p>Búsqueda constante de la calidad en todos los aspectos de nuestra formación técnica y humana.</p>
+      </div>
+      
+      <div class="valor-card">
+        <div class="valor-icon">🤲</div>
+        <h4>Solidaridad</h4>
+        <p>Apoyo mutuo y compromiso con el bienestar de nuestra comunidad educativa y social.</p>
+      </div>
+      
+      <div class="valor-card">
+        <div class="valor-icon">🌟</div>
+        <h4>Integridad</h4>
+        <p>Honestidad y coherencia entre nuestros principios, palabras y acciones en todo momento.</p>
+      </div>
+      
+      <div class="valor-card">
+        <div class="valor-icon">🎓</div>
+        <h4>Respeto</h4>
+        <p>Valoración de la dignidad de todas las personas y reconocimiento de la diversidad.</p>
+      </div>
+      
+      <div class="valor-card">
+        <div class="valor-icon">🚀</div>
+        <h4>Innovación</h4>
+        <p>Adaptación continua a los cambios tecnológicos y sociales con creatividad y visión de futuro.</p>
+      </div>
+    </div>
+
+    <!-- Director -->
+    <h3 style="text-align: center; color: #1e3c72; font-size: 2rem; margin: 4rem 0 2rem;">
+      👔 Autoridades
+    </h3>
+    
+    <div class="director-card">
+      <div class="director-image">
+        <img src="img/placeholder.png" alt="Director">
+      </div>
+      <div class="director-info">
+        <h3>Nombre Placeholder</h3>
+        <p class="cargo">Director General del Instituto</p>
+        <p>
+          Con más de 20 años de experiencia en educación técnica y una profunda vocación salesiana, 
+          nuestro director lidera el instituto con la visión de formar jóvenes técnicos íntegros y competentes. 
+          Su compromiso con la excelencia académica y la formación en valores ha sido fundamental para consolidar 
+          al IPT Don Bosco como una institución de referencia en educación técnica.
+        </p>
+        <p style="margin-top: 1rem; font-style: italic;">
+          "Educamos no solo para el trabajo, sino para la vida, formando personas que marquen la diferencia 
+          en sus familias y en la sociedad."
+        </p>
+      </div>
+    </div>
+
+    <!-- Imagen institucional -->
+    <div class="image-placeholder" style="margin-top: 3rem;">
+      <img src="img/placeholder.png" alt="Instalaciones IPT Don Bosco">
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Instituto Profesional y Técnico Don Bosco. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/nav.js"></script>
+  <script src="js/loader.js"></script>
+</body>
+</html>

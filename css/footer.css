@@ -1,0 +1,38 @@
+/**
+ * ===========================================
+ * FOOTER.CSS - Pie de Página
+ * ===========================================
+ * Archivo: css/footer.css
+ * Propósito: Estilos del footer
+ * Dependencias: Ninguna
+ * ===========================================
+ */
+
+/* --- FOOTER --- */
+.footer {
+  background: #0d1f3c;
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  margin-top: 4rem;
+}
+
+.footer p {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+.footer p:first-child {
+  font-weight: 600;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .footer {
+    padding: 1.5rem;
+  }
+  
+  .footer p {
+    font-size: 0.85rem;
+  }
+}
